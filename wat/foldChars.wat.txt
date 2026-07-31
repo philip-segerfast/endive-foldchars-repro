@@ -1,0 +1,93 @@
+  (func $kotlin.String.foldChars (;940;) (type $"#type818 ") (param $<this> (ref null $kotlin.String))
+    (local $stringLength i32) (local $newArray (ref null $kotlin.wasm.internal.WasmCharArray)) (local $currentStartIndex i32) (local $currentLeftString (ref null $kotlin.String)) (local $currentLeftStringChars (ref null $kotlin.wasm.internal.WasmCharArray)) (local $currentLeftStringLen i32) (local $tmp0 (ref null $kotlin.wasm.internal.WasmCharArray)) (local $tmp2 (ref null $kotlin.wasm.internal.WasmCharArray)) (local $tmp4 i32) (local $tmp6 i32) (local $tmp8 i32) (local $source (ref null $kotlin.wasm.internal.WasmCharArray)) (local $destination (ref null $kotlin.wasm.internal.WasmCharArray)) (local $sourceIndex i32) (local $destinationIndex i32) (local $length i32) (local $"#local17 tmp0" (@name "tmp0") i32) (local $value i32)
+    local.get $<this>
+    struct.get $kotlin.String $length
+    local.tee $stringLength
+    array.new_default $kotlin.wasm.internal.WasmCharArray
+    local.set $newArray
+    local.get $stringLength
+    local.set $currentStartIndex
+    local.get $<this>
+    local.set $currentLeftString
+    loop ;; label = @1
+      block ;; label = @2
+        local.get $currentLeftString
+        ref.is_null
+        i32.eqz
+        i32.eqz
+        br_if 0 (;@2;)
+        local.get $currentLeftString
+        struct.get $kotlin.String $_chars
+        local.tee $currentLeftStringChars
+        array.len
+        local.set $currentLeftStringLen
+        local.get $currentStartIndex
+        local.get $currentLeftStringLen
+        i32.sub
+        local.set $currentStartIndex
+        local.get $currentLeftStringChars
+        local.set $tmp0
+        local.get $newArray
+        local.set $tmp2
+        i32.const 0
+        local.set $tmp4
+        local.get $currentStartIndex
+        local.set $tmp6
+        local.get $currentLeftStringLen
+        local.set $tmp8
+        block (result (ref null $kotlin.Unit)) ;; label = @3
+          nop
+          local.get $tmp0
+          local.set $source
+          local.get $tmp2
+          local.set $destination
+          local.get $tmp4
+          local.set $sourceIndex
+          local.get $tmp6
+          local.set $destinationIndex
+          local.get $tmp8
+          local.set $length
+          local.get $destination
+          local.get $destinationIndex
+          local.get $source
+          local.get $sourceIndex
+          local.get $length
+          array.copy $kotlin.wasm.internal.WasmCharArray $kotlin.wasm.internal.WasmCharArray
+          call $kotlin.Unit_getInstance
+          br 0 (;@3;)
+        end
+        drop
+        local.get $currentLeftString
+        struct.get $kotlin.String $leftIfInSum
+        local.set $currentLeftString
+        br 1 (;@1;)
+      end
+    end
+    local.get $currentStartIndex
+    i32.const 0
+    i32.eq
+    local.set $"#local17 tmp0"
+    block (result (ref null $kotlin.Unit)) ;; label = @1
+      nop
+      local.get $"#local17 tmp0"
+      local.tee $value
+      i32.eqz
+      if ;; label = @2
+        ref.null none
+        i32.const 272
+        call $_stringLiteralLatin1
+        call $kotlin.IllegalStateException.<init>
+        throw 0
+      end
+      call $kotlin.Unit_getInstance
+      br 0 (;@1;)
+    end
+    drop
+    local.get $<this>
+    local.get $newArray
+    struct.set $kotlin.String $_chars
+    local.get $<this>
+    ref.null none
+    struct.set $kotlin.String $leftIfInSum
+    nop
+  )
